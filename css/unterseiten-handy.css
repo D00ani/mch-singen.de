@@ -955,7 +955,7 @@
     body.dark-mode table.ergebnis-tabelle td:nth-child(4) { color: #9aa3c0; }
 
     /* =========================================
-       11. UEBER UNS: PERSONEN ALS KACHELN
+       11. UEBER UNS: BUEHNE UND PERSONEN-KARTEN
        =========================================
        Die Karten kommen aus tools/team_pflege.py und bleiben im Markup wie
        sie sind - hier nur das Aussehen am Handy. */
@@ -967,102 +967,17 @@
         background-image: url("../media/bilder/mch_pic-640.webp");
     }
 
-    .seite-team .trainer-grid {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-        gap: 10px;
-        margin: 16px 0 24px;
-    }
-
-    .seite-team .trainer-card {
-        display: flex;
-        flex-direction: column;
-        gap: 8px;
-        padding: 8px 8px 12px;
-        border-radius: 14px;
-    }
-
-    .seite-team .trainer-card:hover { transform: none; }
-
-    .seite-team .trainer-img-wrapper {
-        aspect-ratio: 1;
-        border-radius: 10px;
-    }
-
-    .seite-team picture { display: block; height: 100%; }
-
-    .seite-team .trainer-img {
-        height: 100% !important;
-        margin: 0;
-        border-radius: 0;
-    }
-
-    .seite-team .trainer-card:hover .trainer-img { transform: none; }
+    /* Personen untereinander, eine grosse Karte pro Reihe - wie vor dem
+       Handy-Umbau vom 19.10.2026. Die Kacheln zu zweit (kleines Foto,
+       Mail als runder Knopf) wurden auf Wunsch am 01.12.2026 wieder
+       entfernt; es gelten die Kartenregeln aus style.css/modules.css.
+       Am Desktop: css/unterseiten-desktop.css. */
 
     /* Das Ueberblend-Feld gibt es nur fuer die Maus. */
     .seite-team .trainer-img-overlay { display: none; }
 
-    .seite-team .trainer-info {
-        padding: 0 2px;
-        text-align: center;
-    }
-
-    body .seite-team .trainer-name {
-        margin: 0;
-        font-size: 0.95rem;
-        line-height: 1.2;
-    }
-
-    body .seite-team .member-role {
-        margin: 3px 0 0;
-        font-size: 0.6rem;
-        font-weight: 700;
-        line-height: 1.35;
-        letter-spacing: 0.08em;
-        text-transform: uppercase;
-        color: var(--primary-blue);
-    }
-
-    body .seite-team .trainer-quote {
-        margin: 3px 0 0;
-        font-size: 0.75rem;
-        line-height: 1.35;
-    }
-
-    /* E-Mail als runder Knopf oben rechts auf dem Foto. Der Text der
-       Adresse bleibt fuer Vorleseprogramme im Link (font-size: 0). */
-    /* max-width: none ist noetig - "main p" begrenzt Absaetze auf 74ch,
-       und ch schrumpft mit font-size: 0 auf null. Der Knopf rutschte
-       dadurch ueber den Kartenrand. */
-    .seite-team .member-contact {
-        position: absolute;
-        top: 14px;
-        right: 14px;
-        max-width: none;
-        margin: 0 !important;
-        font-size: 0 !important;
-    }
-
-    /* flex statt grid: im Raster bildete die unsichtbare Adresse eine
-       zweite Zeile und drueckte das Symbol 4px nach oben. */
-    .seite-team .member-contact a {
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        gap: 0;
-        width: 30px;
-        height: 30px;
-        line-height: 0;
-        border-radius: 50%;
-        background: rgba(0, 13, 58, 0.85);
-    }
-
-    .seite-team .member-contact i {
-        margin: 0 !important;
-        color: #fff !important;
-        font-size: 0.8rem;
-    }
-
-    /* Trainer mit Instagram-Verweis: dasselbe Zeichen als runder Knopf */
+    /* Trainer mit Instagram-Verweis: Zeichen als runder Knopf oben rechts
+       auf dem Foto - ohne Maus gibt es sonst keinen Hinweis auf den Link. */
     .seite-team a.trainer-card::after {
         content: "\f16d";
         position: absolute;
@@ -1070,17 +985,15 @@
         right: 14px;
         display: grid;
         place-items: center;
-        width: 30px;
-        height: 30px;
+        width: 34px;
+        height: 34px;
         border-radius: 50%;
         background: rgba(225, 48, 108, 0.9);
         color: #fff;
         font-family: "Font Awesome 7 Brands";
         font-weight: 400;
-        font-size: 0.85rem;
+        font-size: 0.95rem;
     }
-
-    body.dark-mode .seite-team .member-role { color: var(--blue-light); }
 
     /* =========================================
        12. MITGLIED WERDEN: PREISKACHELN
