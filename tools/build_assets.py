@@ -37,6 +37,10 @@ parts = [read(f"css/{name}") for name in IMPORT_ORDER]
 # style.css selbst, ohne die @import-Zeilen (die sind jetzt inline enthalten)
 style = re.sub(r"@import\s+url\([^)]*\)\s*;", "", read("css/style.css"))
 parts.append(style)
+# Desktop-Look der Unterseiten ganz ans Ende - HINTER style.css, damit
+# dessen Regeln (z. B. "body:not(.dark-mode) .info-card h2") bei gleicher
+# Spezifitaet nicht gewinnen. Steht deshalb nicht als @import in style.css.
+parts.append(read("css/unterseiten-desktop.css"))
 write("css/bundle.min.css", csscompressor.compress("\n".join(parts)))
 
 # --- 2. Seiten-CSS minifizieren ---

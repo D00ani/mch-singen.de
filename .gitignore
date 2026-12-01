@@ -19,7 +19,11 @@ tools/letzter-fehler.txt
 #   vorschlag-kopf-fuss.html : Kopf- und Fussbereich (Stand 2026-09-20, offen)
 #   vorschlag-handy.html     : Handy-Navigation (Stand 2026-09-28, Variante B
 #                              ist inzwischen umgesetzt - Datei kann weg)
+#   vorschlag-desktop.html   : Handy-Look auf den Desktop (Stand 2026-12-01,
+#                              offen; Unterseiten: pages/vorschlag-desktop-*.html)
 css/vorschlag/
 vorschlag-kopf-fuss.html
 pages/vorschlag-kopf-fuss.html
 vorschlag-handy.html
+vorschlag-desktop.html
+pages/vorschlag-desktop-*.html

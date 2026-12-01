@@ -1,0 +1,438 @@
+/* =========================================================================
+   UNTERSEITEN AM DESKTOP (ab 769px)
+   =========================================================================
+   Das Gegenstueck zu css/unterseiten-handy.css: der Handy-Look der
+   Unterseiten, uebersetzt fuer breite Schirme (eingefuehrt 01.12.2026).
+
+   Inhalt:
+     A. Abschnitte wie am Handy
+        - Abschnitts-Ueberschriften frei stehend mit goldenem Strich davor
+          statt grauer Unterlinie - dasselbe Zeichen wie die Rubrikzeile
+          "— SPORT" und die Ueberschriften der Startseite (index.css, 9a)
+        - Trialsport: Bildkacheln mit Beschriftung im Bild, Fahrerprofil
+          ohne Kasten (Text links, Balken rechts), Termine und Kontakt als
+          Link-Zeilen statt Kasten + Knopf
+     B. Personen und Preise
+        - Ueber uns: Personen als kompakte Kacheln, fuenf pro Reihe, E-Mail
+          und Instagram als runde Knoepfe auf dem Foto
+        - Mitglied werden: Jahresbeitraege als vier Preiskacheln
+
+   Was hier eingeschaltet wird, steht schon im Markup und wird am Handy von
+   css/unterseiten-handy.css benutzt (dort oben am Desktop ausgeblendet).
+
+   REIHENFOLGE: tools/build_assets.py haengt diese Datei als LETZTE ans
+   Bundle, also auch hinter style.css. Sonst gewinnen dort Regeln wie
+   "body:not(.dark-mode) .info-card h2" bei gleicher Spezifitaet.
+   ========================================================================= */
+
+/* ===================== A. ABSCHNITTE WIE AM HANDY ======================== */
+
+@media (min-width: 769px) {
+
+    /* ── Ueberschriften mit goldenem Strich ────────────────────────── *
+       Bewusst ausgenommen: die Datenschutz-Ueberschrift (.dokument-titel,
+       hat schon eine eigene goldene Linie), die Zeitleiste auf Geschichte
+       (.history-section, blaue Kante links), Ueberschriften in Kaesten wie
+       .impressum-box, die zentrierten Bloecke (Onboard-Video, "Jetzt
+       anmelden", Sponsor-Werbung) und der Sponsorentitel der Startseite. */
+    body main > h2:not(.dokument-titel),
+    body main > section:not(.sponsor-strip) > h2,
+    body main .info-card > h2,
+    body main .pokal-gruppe > h2,
+    body main .membership-grid h2 {
+        padding-bottom: 0;
+        border-bottom: 0;
+        color: var(--text-main);
+    }
+
+    body.dark-mode main > h2:not(.dokument-titel),
+    body.dark-mode main > section:not(.sponsor-strip) > h2,
+    body.dark-mode main .info-card > h2,
+    body.dark-mode main .pokal-gruppe > h2,
+    body.dark-mode main .membership-grid h2 { color: #f2f4fb; }
+
+    body main > h2:not(.dokument-titel)::before,
+    body main > section:not(.sponsor-strip) > h2::before,
+    body main .info-card > h2::before,
+    body main .pokal-gruppe > h2::before,
+    body main .membership-grid h2::before {
+        content: "";
+        display: inline-block;
+        width: 22px;
+        height: 3px;
+        margin-right: 12px;
+        vertical-align: middle;
+        border-radius: 2px;
+        background: var(--accent);
+    }
+
+
+    /* ── Trial: Bildkacheln mit Beschriftung im Bild ───────────────── */
+    .trial-bilder {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 16px;
+        max-width: none !important;
+        margin: 28px 0 32px !important;
+    }
+
+    .trial-bilder .trainer-card {
+        position: relative;
+        aspect-ratio: 3 / 2;
+        overflow: hidden;
+        padding: 0;
+        border: 0;
+        border-radius: 16px;
+        box-shadow: none;
+    }
+
+    .trial-bilder .trainer-img-wrapper { position: absolute; inset: 0; margin: 0; border-radius: 0; }
+    .trial-bilder picture { display: block; width: 100%; height: 100%; }
+
+    .trial-bilder .trainer-img {
+        display: block;
+        width: 100%;
+        height: 100% !important;
+        margin: 0;
+        object-fit: cover;
+        border-radius: 0;
+        transition: transform 0.4s ease;
+    }
+
+    .trial-bilder .trainer-card:hover { transform: none; }
+    .trial-bilder .trainer-card:hover .trainer-img { transform: scale(1.03); }
+
+    .trial-bilder .trainer-info {
+        position: absolute;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        z-index: 1;
+        padding: 70px 22px 20px !important;
+        background: linear-gradient(180deg, rgba(0, 13, 58, 0), rgba(0, 13, 58, 0.94));
+        text-align: left !important;
+    }
+
+    body .trial-bilder .trainer-name {
+        margin: 0 !important;
+        color: #fff;
+        font-family: var(--font-heading);
+        font-size: 1.35rem;
+        line-height: 1.2;
+    }
+
+    body .trial-bilder .member-role {
+        margin: 4px 0 0;
+        color: var(--accent);
+        font-size: 0.72rem !important;
+        font-weight: 700;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+    }
+
+    .trial-bilder .gallery-hover-icon {
+        position: absolute;
+        top: 14px;
+        right: 14px;
+        left: auto;
+        bottom: auto;
+        z-index: 2;
+        display: grid;
+        place-items: center;
+        width: 36px;
+        height: 36px;
+        border-radius: 50%;
+        background: rgba(0, 13, 58, 0.9);
+        color: #fff;
+        font-size: 0.9rem;
+        opacity: 1;
+        transform: none;
+    }
+
+
+    /* ── Trial: Fahrerprofil ohne Kasten ───────────────────────────── */
+    body main .info-card.trial-profil,
+    body main .info-card.trial-faszination {
+        padding: 0;
+        background: none;
+        border: 0;
+        box-shadow: none;
+    }
+
+    .trial-profil {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr);
+        column-gap: 44px;
+        align-items: start;
+    }
+
+    .trial-profil > h2 { grid-column: 1; margin-top: 0; }
+    .trial-profil > p { grid-column: 1; }
+    .trial-profil > .skill-liste { grid-column: 2; grid-row: 1 / span 3; }
+
+    .skill-liste {
+        display: grid;
+        gap: 14px;
+        padding: 20px 22px;
+        border-radius: 16px;
+        background: var(--surface);
+        border: 1px solid var(--border-soft);
+    }
+
+    .trial-profil .skill-wrapper { margin: 0; }
+    .trial-profil .skill-title { align-items: baseline; margin-bottom: 7px; }
+
+    .trial-profil .skill-title span:last-child {
+        font-family: var(--font-display);
+        font-size: 1.1rem;
+        font-weight: 800;
+        color: var(--primary-blue);
+    }
+
+    .trial-profil .skill-bar-bg { height: 9px; border-radius: 5px; background: #e6ebf5; box-shadow: none; }
+    .trial-profil .skill-fill { border-radius: 5px; }
+
+    .trial-profil .skill-wrapper:not(.skill-wrapper--gold) .skill-fill {
+        background: linear-gradient(90deg, var(--primary-blue), #2f6bff) !important;
+    }
+
+    .trial-profil .skill-wrapper--gold .skill-title span:last-child { color: #b38f00; }
+
+    .skill-hinweis { display: block; margin-top: 2px; font-size: var(--text-xs); color: var(--text-light); }
+
+    body.dark-mode .skill-liste { background: #1a1c2b; border-color: rgba(255, 255, 255, 0.1); }
+    body.dark-mode .trial-profil .skill-bar-bg { background: #2a2e48; }
+    body.dark-mode .trial-profil .skill-title span:last-child { color: #78a6ff; }
+    body.dark-mode .trial-profil .skill-wrapper--gold .skill-title span:last-child { color: var(--accent); }
+    body.dark-mode .skill-hinweis { color: #9aa3c0; }
+
+
+    /* ── Trial: Termine und Kontakt als Link-Zeilen ────────────────── */
+    body main .trial-termine-karte,
+    .trial-termine-karte + .section-divider,
+    .trial-faszination .fasz-lang,
+    .trial-faszination .fasz-knopf { display: none; }
+
+    .link-zeilen {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px;
+        margin: 8px 0 12px;
+        padding: 0;
+        list-style: none;
+    }
+
+    .link-zeilen li { max-width: none; margin: 0; }
+
+    .link-zeilen a {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+        height: 100%;
+        padding: 16px 18px;
+        border-radius: 14px;
+        background: var(--surface);
+        border: 1px solid var(--border-soft);
+        color: var(--text-main) !important;
+        text-decoration: none !important;
+        transition: border-color 0.2s ease, transform 0.2s ease;
+    }
+
+    .link-zeilen a:hover { transform: translateY(-2px); border-color: rgba(0, 71, 204, 0.35); }
+
+    .link-zeilen-icon {
+        display: grid;
+        place-items: center;
+        flex-shrink: 0;
+        width: 44px;
+        height: 44px;
+        border-radius: 12px;
+        background: rgba(0, 71, 204, 0.08);
+        color: var(--primary-blue);
+        font-size: 1.1rem;
+    }
+
+    .link-zeilen-icon--gold { background: var(--accent); color: #0b1430; }
+
+    .link-zeilen-text { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+    .link-zeilen-text strong { font-family: var(--font-heading); font-size: 1.05rem; line-height: 1.25; }
+    .link-zeilen-text span { font-size: var(--text-sm); line-height: 1.4; color: var(--text-light); }
+    .link-zeilen-pfeil { font-size: 0.9rem; color: var(--text-light); }
+
+    .link-zeilen-hinweis { display: block; margin: 0; font-size: var(--text-sm); color: var(--text-light); }
+
+    body.dark-mode .link-zeilen a { background: #1a1c2b; border-color: rgba(255, 255, 255, 0.1); color: #e8eaf2 !important; }
+    body.dark-mode .link-zeilen a:hover { border-color: rgba(66, 133, 244, 0.5); }
+    body.dark-mode .link-zeilen-icon { background: rgba(66, 133, 244, 0.16); color: #78a6ff; }
+    body.dark-mode .link-zeilen-icon--gold { background: var(--accent); color: #0b1430; }
+    body.dark-mode .link-zeilen-text span,
+    body.dark-mode .link-zeilen-pfeil { color: #9aa3c0; }
+}
+
+
+/* ===================== B. PERSONEN UND PREISE =========================== */
+
+@media (min-width: 769px) {
+
+    /* ── Ueber uns: Personen-Kacheln ───────────────────────────────── */
+    .seite-team .trainer-grid {
+        grid-template-columns: repeat(5, minmax(0, 1fr));
+        gap: 14px;
+        margin: 20px 0 32px;
+    }
+
+    .seite-team .trainer-card {
+        position: relative;
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+        padding: 10px 10px 16px;
+        border-radius: 16px;
+    }
+
+    .seite-team .trainer-card:hover { transform: translateY(-2px); }
+
+    .seite-team .trainer-img-wrapper {
+        aspect-ratio: 1;
+        height: auto;
+        margin: 0;
+        border-radius: 11px;
+    }
+
+    /* Nur die Personenfotos - nicht das Buehnenfoto im Seitenkopf, das
+       am Desktop ausgeblendet bleibt. */
+    .seite-team .trainer-img-wrapper picture { display: block; height: 100%; }
+
+    .seite-team .trainer-img {
+        height: 100% !important;
+        margin: 0;
+        border-radius: 0;
+    }
+
+    .seite-team .trainer-img-overlay { display: none; }
+
+    .seite-team .trainer-info { padding: 0 4px; text-align: center; }
+
+    body .seite-team .trainer-name { margin: 0; font-size: 1.05rem; line-height: 1.2; }
+
+    body .seite-team .member-role {
+        margin: 4px 0 0;
+        font-size: 0.66rem;
+        font-weight: 700;
+        line-height: 1.4;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        color: var(--primary-blue);
+    }
+
+    body .seite-team .trainer-quote { margin: 4px 0 0; font-size: 0.82rem; line-height: 1.4; }
+
+    .seite-team .member-contact {
+        position: absolute;
+        top: 18px;
+        right: 18px;
+        max-width: none;
+        margin: 0 !important;
+        font-size: 0 !important;
+    }
+
+    .seite-team .member-contact a {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 34px;
+        height: 34px;
+        line-height: 0;
+        border-radius: 50%;
+        background: rgba(0, 13, 58, 0.85);
+    }
+
+    .seite-team .member-contact i { margin: 0 !important; color: #fff !important; font-size: 0.85rem; }
+
+    .seite-team a.trainer-card::after {
+        content: "\f16d";
+        position: absolute;
+        top: 18px;
+        right: 18px;
+        display: grid;
+        place-items: center;
+        width: 34px;
+        height: 34px;
+        border-radius: 50%;
+        background: rgba(225, 48, 108, 0.9);
+        color: #fff;
+        font-family: "Font Awesome 7 Brands";
+        font-weight: 400;
+        font-size: 0.95rem;
+    }
+
+    body.dark-mode .seite-team .member-role { color: var(--blue-light); }
+
+
+    /* ── Mitglied werden: Preiskacheln ─────────────────────────────── */
+    .membership-grid.gebuehren {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px 28px;
+    }
+
+    .membership-grid.gebuehren .beitraege {
+        grid-column: 1 / -1;
+        display: grid;
+        grid-template-columns: minmax(0, 2.2fr) minmax(0, 1fr);
+        column-gap: 20px;
+        align-items: start;
+        margin-bottom: 18px;
+    }
+
+    .membership-grid.gebuehren .beitraege > h2 { grid-column: 1 / -1; }
+
+    body main .beitraege .price-box,
+    body.dark-mode main .beitraege .price-box {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px;
+        padding: 0;
+        background: none;
+        border: 0;
+        box-shadow: none;
+    }
+
+    body main .beitraege .price-row {
+        display: flex;
+        flex-direction: column-reverse;
+        align-items: flex-start;
+        justify-content: flex-end;
+        gap: 4px;
+        padding: 18px 20px;
+        border: 1px solid var(--border-soft);
+        border-radius: 14px;
+        background: var(--surface);
+    }
+
+    body main .beitraege .price-value {
+        font-family: var(--font-display);
+        font-size: 1.9rem;
+        font-weight: 800;
+        line-height: 1.1;
+    }
+
+    body main .beitraege .price-title { font-size: var(--text-sm); line-height: 1.35; color: var(--text-light); }
+
+    .beitraege .note-box { margin: 0; font-size: var(--text-sm); line-height: 1.5; }
+
+    body main [data-umschalter="kosten"] .price-value {
+        font-family: var(--font-display);
+        font-weight: 800;
+    }
+
+    body.dark-mode main .beitraege .price-row { background: #191c2e; border-color: rgba(255, 255, 255, 0.09); }
+    body.dark-mode main .beitraege .price-title { color: #9aa3c0; }
+}
+
+@media (min-width: 1100px) {
+    body main .beitraege .price-box,
+    body.dark-mode main .beitraege .price-box { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+
+    .membership-grid.gebuehren .beitraege { grid-template-columns: minmax(0, 1fr); }
+    .beitraege .note-box { margin-top: 14px; }
+}
