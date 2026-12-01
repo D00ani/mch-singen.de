@@ -54,8 +54,8 @@ document.addEventListener("DOMContentLoaded", () => {
     // Gepflegt werden die Zahlen ueber tools/statistiken_pflege.py in der JSON -
     // dadurch ist bei einer Aenderung KEIN Build-Schritt noetig.
     const CHART_DEFS = [
-        { id: 'chartCurrent', data: [5, 6, 4] },
-        { id: 'chartGesamt',  data: [121, 112, 115] },
+        { id: 'chartCurrent', data: [13, 18, 12] },
+        { id: 'chartGesamt',  data: [134, 130, 127] },
         { id: 'chart2025',    data: [14, 12, 23] },
     ];
 
@@ -208,7 +208,8 @@ document.addEventListener("DOMContentLoaded", () => {
     }
 
     // Werte aus /data/statistik.json nachladen:
-    //   podium -> "Dieses Jahr (Bisher)", erzeugt aus der BKC-Wertungs-PDF
+    //   podium -> oberstes Diagramm (laufende Saison, nach Saisonende die
+    //             abgeschlossene), erzeugt aus der BKC-Wertungs-PDF
     //             (tools/update_statistik.py)
     //   charts -> die uebrigen Diagramme, gepflegt per tools/statistiken_pflege.py
     function uebernehmen(def, daten) {

@@ -1,21 +1,21 @@
 {
   "saison": "2026",
   "quelle": "bkcgesamtwertung_2026.pdf",
-  "aktualisiert": "2026-10-16",
+  "aktualisiert": "2026-12-01",
   "rang": 1,
   "podium": {
-    "platz1": 12,
-    "platz2": 14,
-    "platz3": 11
+    "platz1": 13,
+    "platz2": 18,
+    "platz3": 12
   },
-  "punkte": 75,
+  "punkte": 87,
   "charts": [
     {
       "id": "chartGesamt",
       "data": [
-        121,
-        112,
-        115
+        134,
+        130,
+        127
       ]
     },
     {
